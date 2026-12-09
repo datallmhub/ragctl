@@ -4,20 +4,19 @@ Tests for CLI display utilities.
 Tests all display functions in src/core/cli/utils/display.py.
 """
 
-import pytest
-from unittest.mock import Mock, patch, MagicMock
-from rich.console import Console
+from unittest.mock import Mock, patch
+
+from rich.progress import Progress, TimeElapsedColumn, TimeRemainingColumn
 from rich.table import Table
-from rich.progress import Progress
 
 from src.core.cli.utils.display import (
-    print_success,
-    print_error,
-    print_warning,
-    print_info,
-    create_chunks_table,
     create_batch_progress,
+    create_chunks_table,
     display_stats,
+    print_error,
+    print_info,
+    print_success,
+    print_warning,
 )
 
 
@@ -188,8 +187,12 @@ class TestCreateBatchProgress:
         progress = create_batch_progress()
 
         assert isinstance(progress, Progress)
-        # Progress should have spinner, text, bar, and task progress columns
-        assert len(progress.columns) == 4
+        assert isinstance(progress.columns[-2], TimeElapsedColumn)
+        assert isinstance(progress.columns[-1], TimeRemainingColumn)
+
+    @patch("src.core.cli.utils.display._quiet_mode", True)
+    def test_create_batch_progress_is_disabled_in_quiet_mode(self):
+        assert create_batch_progress().disable
 
     def test_create_batch_progress_has_console(self):
         """Test that progress bar uses console."""

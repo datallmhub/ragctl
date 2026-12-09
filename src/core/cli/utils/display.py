@@ -1,8 +1,17 @@
 """Display utilities for CLI using Rich."""
-from typing import List, Dict, Any
+from typing import Any
+
 from rich.console import Console
+from rich.progress import (
+    BarColumn,
+    Progress,
+    SpinnerColumn,
+    TaskProgressColumn,
+    TextColumn,
+    TimeElapsedColumn,
+    TimeRemainingColumn,
+)
 from rich.table import Table
-from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TaskProgressColumn
 
 console = Console()
 _verbosity_level = 0
@@ -43,7 +52,7 @@ def print_info(message: str) -> None:
     console.print(f"[cyan]ℹ[/cyan] {message}")
 
 
-def create_chunks_table(chunks: List[Dict[str, Any]], title: str = "Chunks", limit: int = 10) -> Table:
+def create_chunks_table(chunks: list[dict[str, Any]], title: str = "Chunks", limit: int = 10) -> Table:
     """Create a Rich table for displaying chunks."""
     table = Table(title=title, show_header=True, header_style="bold magenta")
     table.add_column("ID", style="cyan", no_wrap=True, width=12)
@@ -77,12 +86,14 @@ def create_batch_progress() -> Progress:
         TextColumn("[progress.description]{task.description}"),
         BarColumn(),
         TaskProgressColumn(),
+        TimeElapsedColumn(),
+        TimeRemainingColumn(),
         console=console,
         disable=_quiet_mode,
     )
 
 
-def display_stats(stats: Dict[str, Any]) -> None:
+def display_stats(stats: dict[str, Any]) -> None:
     """Display statistics in a formatted way."""
     if _quiet_mode:
         return

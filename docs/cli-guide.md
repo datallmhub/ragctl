@@ -94,6 +94,9 @@ Options:
 ## `batch` - Batch Processing
 
 Process multiple files at once with automatic retry and error handling.
+The progress bar shows elapsed time followed by the estimated time remaining.
+The estimate appears once enough progress is available. Use `ragctl --quiet batch`
+to hide the progress bar.
 
 ### Basic Usage
 
