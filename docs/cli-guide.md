@@ -8,6 +8,15 @@ Complete reference for all `ragctl` CLI commands.
 pip install ragctl
 ```
 
+## Shell completion
+
+Run `ragctl --install-completion` from Bash, Zsh, Fish, or PowerShell, then
+restart that shell to load the new completion script. Use
+`ragctl --show-completion` to inspect the script for your shell.
+
+Press Tab after `ragctl ba` to complete the command `batch`. Press Tab
+after `ragctl batch --pat` to complete the option `--pattern`.
+
 ## Command Overview
 
 ```bash
