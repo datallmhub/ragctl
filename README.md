@@ -100,6 +100,13 @@ pip install -e .
 ragctl --version
 ```
 
+### Shell completion
+
+Run `ragctl --install-completion` in your shell, then restart the shell.
+Type `ragctl ba` and press Tab to complete `batch`, or type
+`ragctl batch --pat` and press Tab to complete `--pattern`.
+See the [CLI guide](docs/cli-guide.md#shell-completion) for details.
+
 ### Basic Usage
 
 ```bash
