@@ -22,7 +22,7 @@ pip install -e .
 
 ```bash
 ragctl --version
-# Output: ragctl version 0.1.3
+# Example output: RAG Studio (ragctl) version 0.1.5
 ```
 
 ## Quick Start

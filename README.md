@@ -119,10 +119,10 @@ ragctl batch ./documents --dry-run
 ragctl batch ./documents --output ./chunks/ --auto-continue
 
 # Quiet mode (errors only)
-ragctl batch ./documents -q
+ragctl -q batch ./documents
 
 # Verbose mode (debug info)
-ragctl chunk document.pdf -v
+ragctl -v chunk document.pdf
 ```
 
 ---
@@ -171,14 +171,13 @@ ragctl batch ./documents \
   --output ./chunks/
 
 # CI/CD mode - continue on errors (quiet mode)
-ragctl batch ./documents \
+ragctl --quiet batch ./documents \
   --output ./chunks/ \
   --auto-continue \
-  --quiet \
   --save-history
 
 # Verbose mode for debugging
-ragctl batch ./documents -v --output ./chunks/
+ragctl -v batch ./documents --output ./chunks/
 
 # Per-file output (default):
 # chunks/
@@ -211,7 +210,7 @@ ragctl retry run_20251028_133403
 # Ingest chunks into Qdrant
 ragctl ingest chunks.jsonl \
   --collection my-docs \
-  --url http://localhost:6333
+  --qdrant-url http://localhost:6333
 
 # Get system info
 ragctl info
@@ -220,13 +219,11 @@ ragctl info
 ### Evaluate Chunking Quality
 
 ```bash
-# Evaluate chunking strategy
-ragctl eval document.pdf \
-  --strategies semantic sentence token \
-  --metrics coverage overlap coherence
+# Evaluate one strategy
+ragctl eval document.pdf --strategies semantic
 
-# Compare strategies with visualization
-ragctl eval document.pdf --compare --output eval_results.json
+# Compare strategies with one comma-separated argument
+ragctl eval document.pdf --strategies semantic,sentence,token
 ```
 
 ---
@@ -336,7 +333,6 @@ brew install tesseract poppler
 ```
 
 **"Document unreadable" errors**
-- Try lowering quality threshold: `--ocr-threshold 0.2`
 - Use advanced OCR: `--advanced-ocr`
 - Check document is not corrupted
 
