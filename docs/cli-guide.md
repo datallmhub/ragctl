@@ -44,9 +44,6 @@ ragctl chunk document.txt -o chunks.json
 
 # Display chunks in terminal
 ragctl chunk document.txt --show
-
-# Limit displayed chunks
-ragctl chunk document.txt --show --limit 5
 ```
 
 ### Chunking Strategies
@@ -80,11 +77,10 @@ ragctl chunk doc.txt --strategy token --max-tokens 256 --overlap 50
 ```
 Options:
   --strategy, -s       Chunking strategy (semantic|sentence|token)
-  --max-tokens, -m     Maximum tokens per chunk (50-2000)
-  --overlap, -ol       Token overlap between chunks (0-500)
+  --max-tokens         Maximum tokens per chunk (50-2000)
+  --overlap            Token overlap between chunks (0-500)
   --output, -o         Output JSON file path
   --show               Display chunks in terminal
-  --limit, -l          Max chunks to display (1-100)
   --advanced-ocr       Use intelligent OCR routing (for PDFs)
   --help               Show help message
 ```
@@ -218,14 +214,11 @@ Evaluate chunking quality and compare strategies.
 ### Basic Usage
 
 ```bash
-# Evaluate chunks
-ragctl eval chunks.json
+# Evaluate one strategy on the source document
+ragctl eval doc.txt --strategies semantic
 
-# Compare strategies
-ragctl eval doc.txt --compare
-
-# Detailed output
-ragctl eval chunks.json --detailed
+# Providing multiple strategies automatically compares them
+ragctl eval doc.txt --strategies semantic,sentence,token
 ```
 
 ---
